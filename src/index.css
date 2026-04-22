@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Aviation Display Font Stack */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Aviation Color System */
+  --avion-bg-primary: #0a0f1a;
+  --avion-bg-secondary: #0d1321;
+  --avion-bg-tertiary: #1e3a5f;
+  --avion-border: #1e3a5f;
+  
+  /* Status Colors (EICAS Standard) */
+  --avion-safe: #22c55e;
+  --avion-caution: #fbbf24;
+  --avion-alert: #ef4444;
+  --avion-info: #00d4ff;
+  
+  /* Text Colors */
+  --avion-text-primary: #ffffff;
+  --avion-text-secondary: #6b7280;
+  --avion-text-accent: #00d4ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--avion-bg-primary);
+  color: var(--avion-text-primary);
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn { animation: fadeIn 0.25s ease-out; }
+
+@keyframes pulse-alert {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  50%      { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+.animate-pulse-alert { animation: pulse-alert 1.5s ease-in-out infinite; }
+
+@keyframes pulse-safe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.3); }
+  50%      { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+}
+.animate-pulse-safe { animation: pulse-safe 2s ease-in-out infinite; }
+
+@keyframes glow-cyan {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 212, 255, 0.3); }
+  50%      { box-shadow: 0 0 15px rgba(0, 212, 255, 0.5); }
+}
+.animate-glow-cyan { animation: glow-cyan 2s ease-in-out infinite; }
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Aviation Panel Styles */
+.avion-panel {
+  background: linear-gradient(180deg, #0d1321 0%, #0a0f1a 100%);
+  border: 1px solid #1e3a5f;
+  border-radius: 4px;
+}
+
+.avion-panel-header {
+  background: #1e3a5f;
+  padding: 8px 12px;
+  border-bottom: 1px solid #2d4a6f;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #00d4ff;
+  text-transform: uppercase;
+}
+
+/* Status Indicators */
+.status-locked {
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
+
+.status-unlocked {
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+.status-unknown {
+  background: #6b7280;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0f1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3a5f;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2d4a6f;
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 212, 255, 0.3);
+  color: #ffffff;
+}
+
+/* Smooth Status Transitions - prevents blinking */
+.status-cell {
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.status-indicator {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lock-status {
+  transition: all 0.3s ease;
+}
+
+/* Smooth text color transitions */
+.status-text {
+  transition: color 0.3s ease;
+}
+
+/* ============================================================
+   LIGHT MODE THEME
+   Remaps the hardcoded aviation palette when html.light is set.
+   Default (html.dark) keeps the original dark cockpit look.
+   ============================================================ */
+html.light body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Background surfaces */
+html.light .bg-\[\#0a0f1a\] { background-color: #f1f5f9; }
+html.light .bg-\[\#0d1321\] { background-color: #ffffff; }
+html.light .bg-\[\#1e3a5f\] { background-color: #e2e8f0; }
+html.light .bg-\[\#2d4a6f\] { background-color: #cbd5e1; }
+html.light .hover\:bg-\[\#2d4a6f\]:hover { background-color: #cbd5e1; }
+html.light .bg-\[\#1e3a5f\]\/50 { background-color: rgba(226, 232, 240, 0.6); }
+
+/* Borders */
+html.light .border-\[\#1e3a5f\] { border-color: #cbd5e1; }
+html.light .border-b-\[\#1e3a5f\],
+html.light .border-b-2.border-\[\#1e3a5f\] { border-color: #cbd5e1; }
+html.light .border-\[\#2d4a6f\] { border-color: #94a3b8; }
+html.light .hover\:border-\[\#00d4ff\]:hover { border-color: #0284c7; }
+html.light .divide-\[\#1e3a5f\] > :not([hidden]) ~ :not([hidden]) { border-color: #cbd5e1; }
+
+/* Text colors */
+html.light .text-\[\#6b7280\] { color: #475569; }
+html.light .text-\[\#00d4ff\] { color: #0369a1; }
+html.light .text-white { color: #0f172a; }
+html.light .hover\:text-white:hover { color: #0f172a; }
+html.light .hover\:text-\[\#00d4ff\]:hover { color: #0284c7; }
+
+/* Keep text white on strongly colored badges/buttons (Boeing blue, GU navy,
+   status buttons, etc.) where the background is a saturated color */
+html.light .bg-\[\#0066cc\].text-white,
+html.light .bg-\[\#003D79\].text-white,
+html.light .bg-\[\#ef4444\].text-white,
+html.light .bg-\[\#dc2626\].text-white,
+html.light .hover\:bg-\[\#dc2626\]:hover.text-white {
+  color: #ffffff;
+}
+
+/* Cyan accent buttons keep dark text; cyan stays cyan */
+html.light .bg-\[\#00d4ff\] { background-color: #0284c7; color: #ffffff; }
+html.light .hover\:bg-\[\#00b8e0\]:hover { background-color: #0369a1; }
+html.light .text-\[\#0a0f1a\] { color: #ffffff; }
+
+/* Aviation panels */
+html.light .avion-panel {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-color: #cbd5e1;
+}
+
+html.light .avion-panel-header {
+  background: #e2e8f0;
+  border-bottom-color: #cbd5e1;
+  color: #0369a1;
+}
+
+/* Scrollbar */
+html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+html.light ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Selection */
+html.light ::selection {
+  background: rgba(2, 132, 199, 0.25);
+  color: #0f172a;
+}
+
+/* Smooth theme transitions on major surfaces */
+html.light body,
+html.dark body,
+.avion-panel,
+.avion-panel-header {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
